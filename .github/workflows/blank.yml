@@ -48,7 +48,9 @@ jobs:
           pnpm install --frozen-lockfile
         
       - name: Check config
-        run: git diff --stat; git grep -nE "baseUrl|/start" -- docs    
+        run: |
+          pwd; ls -a
+          grep -rnE "baseUrl|/start" . --exclude-dir={node_modules,dist,cache} || true   
          
       - name: build fmhy
         working-directory: ${{ runner.temp }}/site
