@@ -31,6 +31,9 @@ jobs:
           sed -i 's/nsfw: true/nsfw: false/' shared.ts
           sed -i "s|const baseUrl = process.env.GITHUB_ACTIONS ? '/start' : '/'|const baseUrl = '/'|" config.mts
 
+      - name: Check config
+        run: git diff --stat; git grep -nE "baseUrl|/start" -- docs    
+
 
       - name: set up pnpm
         uses: pnpm/action-setup@v4
@@ -51,6 +54,9 @@ jobs:
         working-directory: ${{ runner.temp }}/site
         run: |
           pnpm docs:build --base=/
+
+      - name: Check output
+        run: grep -rnoE ".{0,40}/start/.{0,40}" docs/.vitepress/dist | head -20    
 
       - name: upload pages artifact
         uses: actions/upload-pages-artifact@v3
