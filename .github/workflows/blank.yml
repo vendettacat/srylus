@@ -29,7 +29,8 @@ jobs:
         run: |
           cd "$RUNNER_TEMP/site/docs/.vitepress"
           sed -i 's/nsfw: true/nsfw: false/' shared.ts
-          cat shared.ts
+          sed -i "s|const baseUrl = process.env.GITHUB_ACTIONS ? '/start' : '/'|const baseUrl = '/'|" config.mts
+
 
       - name: set up pnpm
         uses: pnpm/action-setup@v4
