@@ -31,9 +31,6 @@ jobs:
           sed -i 's/nsfw: true/nsfw: false/' shared.ts
           sed -i "s|const baseUrl = process.env.GITHUB_ACTIONS ? '/start' : '/'|const baseUrl = '/'|" config.mts
 
-      - name: Check config
-        run: git diff --stat; git grep -nE "baseUrl|/start" -- docs    
-
 
       - name: set up pnpm
         uses: pnpm/action-setup@v4
@@ -50,6 +47,9 @@ jobs:
         run: |
           pnpm install --frozen-lockfile
         
+       - name: Check config
+        run: git diff --stat; git grep -nE "baseUrl|/start" -- docs    
+         
       - name: build fmhy
         working-directory: ${{ runner.temp }}/site
         run: |
