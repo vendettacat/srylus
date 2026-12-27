@@ -49,8 +49,7 @@ jobs:
       - name: build fmhy
         working-directory: ${{ runner.temp }}/site
         run: |
-          pnpm docs:build --base /
-          ls "$RUNNER_TEMP/site/docs/.vitepress/dist"
+          pnpm docs:build --base=/
 
       - name: upload pages artifact
         uses: actions/upload-pages-artifact@v3
