@@ -47,7 +47,7 @@ jobs:
         run: |
           pnpm install --frozen-lockfile
         
-       - name: Check config
+      - name: Check config
         run: git diff --stat; git grep -nE "baseUrl|/start" -- docs    
          
       - name: build fmhy
